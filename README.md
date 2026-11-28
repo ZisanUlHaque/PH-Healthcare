@@ -2,7 +2,6 @@
 
 A modern, full-stack Telehealth & Clinic Management web application built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4**, **Base UI / Shadcn UI**, and **TanStack React Query**.
 
-
 ---
 
 ## 📖 Complete Documentation & Technical Details
