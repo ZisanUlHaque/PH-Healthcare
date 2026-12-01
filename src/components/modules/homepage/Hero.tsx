@@ -3,14 +3,12 @@
 import {
   ArrowRight,
   CalendarCheck,
-  CheckCircle2,
-  Clock,
   Search,
   ShieldCheck,
-  Sparkles,
-  Stethoscope,
+  Star,
   Video,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
@@ -23,6 +21,21 @@ const QUICK_SPECIALTIES = [
   "Dermatology",
   "Pediatrics",
   "Medicine",
+];
+
+const HERO_AVATARS = [
+  {
+    src: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=80",
+    alt: "Verified female specialist",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=200&q=80",
+    alt: "Verified senior physician",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1666886573553-453e9cdbd967?auto=format&fit=crop&w=200&q=80",
+    alt: "Verified clinical specialist",
+  },
 ];
 
 export default function Hero() {
@@ -40,39 +53,39 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-border/50 bg-gradient-to-b from-primary/[0.06] via-background to-background">
+    <section className="relative overflow-hidden border-b border-border/50 bg-gradient-to-br from-primary/[0.07] via-background to-background">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
+        className="pointer-events-none absolute -top-32 right-0 h-[440px] w-[440px] rounded-full bg-primary/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-40 -left-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl"
+        className="pointer-events-none absolute bottom-0 -left-24 h-80 w-80 rounded-full bg-primary/10 blur-3xl"
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-22">
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="space-y-7 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-primary">
+          <div className="space-y-7 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary">
               <ShieldCheck className="size-4" />
-              <span>BMDC Verified Specialists • Instant Online Care</span>
+              <span>BMDC Verified Doctors • Modern Digital Hospital</span>
             </div>
 
             <div className="space-y-4">
-              <h1 className="font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl lg:leading-[1.1]">
-                Compassionate Care,{" "}
-                <span className="text-primary">Booked in Seconds</span>
+              <h1 className="font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+                Modern Healthcare,{" "}
+                <span className="text-primary">Designed Around You</span>
               </h1>
-              <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Connect with verified specialist doctors, pick a convenient time
-                slot, pay securely with bKash, and join your video consultation
-                from anywhere.
+              <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Discover board-certified specialists, reserve real-time slots
+                with instant bKash checkout, and join HD video consultations
+                from the comfort of home.
               </p>
             </div>
 
             <form
               onSubmit={handleSearch}
-              className="flex flex-col gap-2.5 rounded-2xl border border-border/80 bg-card p-2 shadow-sm sm:flex-row sm:items-center"
+              className="flex flex-col gap-2 rounded-2xl border border-border/80 bg-card p-2 shadow-md shadow-primary/5 sm:flex-row sm:items-center"
             >
               <div className="relative flex-1">
                 <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -93,7 +106,7 @@ export default function Hero() {
 
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-medium text-muted-foreground">
-                Popular:
+                Departments:
               </span>
               {QUICK_SPECIALTIES.map((specialty) => (
                 <Link
@@ -106,107 +119,101 @@ export default function Hero() {
               ))}
             </div>
 
-            <div className="grid grid-cols-3 gap-4 border-t border-border/60 pt-6 sm:max-w-lg">
-              <div>
-                <p className="font-heading text-2xl font-bold text-foreground">
-                  100%
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Verified Licenses
-                </p>
+            <div className="flex flex-wrap items-center gap-6 border-t border-border/60 pt-6">
+              <div className="flex items-center gap-3">
+                <div className="flex -space-x-2.5">
+                  {HERO_AVATARS.map((avatar) => (
+                    <Image
+                      key={avatar.src}
+                      src={avatar.src}
+                      alt={avatar.alt}
+                      width={38}
+                      height={38}
+                      className="size-9.5 rounded-full object-cover ring-2 ring-background"
+                    />
+                  ))}
+                </div>
+                <div>
+                  <div className="flex items-center gap-1 text-amber-500">
+                    <Star className="size-3.5 fill-current" />
+                    <span className="text-xs font-bold text-foreground">
+                      4.9/5
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Trusted by patients nationwide
+                  </p>
+                </div>
               </div>
+
+              <div className="h-8 w-px bg-border/70 hidden sm:block" />
+
               <div>
-                <p className="font-heading text-2xl font-bold text-foreground">
-                  24/7
+                <p className="font-heading text-lg font-bold text-foreground leading-none">
+                  100% Verified
                 </p>
-                <p className="text-xs text-muted-foreground">
-                  AI Symptom Triage
-                </p>
-              </div>
-              <div>
-                <p className="font-heading text-2xl font-bold text-foreground">
-                  Instant
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  bKash Confirmation
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  Licensed specialists &amp; instant slots
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md">
-              <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-xl shadow-primary/5">
-                <div className="flex items-center justify-between border-b border-border/60 pb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                      <Stethoscope className="size-6" />
+          <div className="lg:col-span-6">
+            <div className="relative mx-auto grid max-w-xl grid-cols-12 gap-4">
+              <div className="relative col-span-8 overflow-hidden rounded-3xl border border-border/60 bg-muted shadow-2xl shadow-primary/10">
+                <Image
+                  src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=80"
+                  alt="Senior medical specialist at PH Healthcare"
+                  width={900}
+                  height={1100}
+                  priority
+                  className="h-[380px] w-full object-cover object-top sm:h-[440px]"
+                />
+                <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/25 bg-background/85 p-3.5 backdrop-blur-md shadow-lg">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                        <Video className="size-4" />
+                      </span>
+                      <div>
+                        <p className="font-heading text-xs font-bold text-foreground">
+                          Instant Video Consultation
+                        </p>
+                        <p className="text-[11px] text-muted-foreground">
+                          Direct dashboard join link
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="font-heading text-sm font-semibold text-foreground">
-                        Verified Teleconsultation
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        Real-time serial &amp; video link
-                      </p>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                    <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Available
-                  </span>
-                </div>
-
-                <div className="mt-5 space-y-3.5">
-                  <div className="flex items-start gap-3 rounded-2xl bg-muted/50 p-3.5">
-                    <CalendarCheck className="mt-0.5 size-5 shrink-0 text-primary" />
-                    <div>
-                      <p className="text-sm font-medium text-foreground">
-                        Pick Your Preferred Slot
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        View live doctor schedules and reserve your serial
-                        number instantly.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3 rounded-2xl bg-muted/50 p-3.5">
-                    <Video className="mt-0.5 size-5 shrink-0 text-primary" />
-                    <div>
-                      <p className="text-sm font-medium text-foreground">
-                        1-Click Video Room
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        Join directly from your Patient Dashboard with your
-                        assigned joining time.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3 rounded-2xl bg-primary/5 p-3.5 ring-1 ring-primary/15">
-                    <Sparkles className="mt-0.5 size-5 shrink-0 text-primary" />
-                    <div>
-                      <p className="text-sm font-medium text-foreground">
-                        Unsure Which Specialist?
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        Use the AI Health Assistant in the bottom corner to
-                        match symptoms with doctors.
-                      </p>
-                    </div>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                      <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      Live
+                    </span>
                   </div>
                 </div>
+              </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-border/60 pt-4 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="size-4 text-primary" />
-                    Encrypted Health Records
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Clock className="size-4 text-primary" />
-                    Zero Waiting Room
-                  </span>
+              <div className="col-span-4 flex flex-col gap-4">
+                <div className="relative flex-1 overflow-hidden rounded-3xl border border-border/60 bg-muted shadow-lg">
+                  <Image
+                    src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80"
+                    alt="Specialist doctor smiling"
+                    width={700}
+                    height={800}
+                    className="h-full min-h-[190px] w-full object-cover object-top"
+                  />
+                </div>
+
+                <div className="rounded-3xl border border-primary/20 bg-card p-4 shadow-md">
+                  <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <CalendarCheck className="size-5" />
+                  </div>
+                  <p className="mt-3 font-heading text-sm font-bold text-foreground">
+                    Same-Day Slots
+                  </p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                    Book &amp; confirm your serial number in under 60 seconds.
+                  </p>
                 </div>
               </div>
             </div>
