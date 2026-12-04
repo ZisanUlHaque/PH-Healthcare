@@ -53,7 +53,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-border/50 bg-gradient-to-br from-primary/[0.07] via-background to-background">
+    <section className="relative isolate overflow-hidden border-b border-border/50 bg-gradient-to-br from-primary/[0.07] via-background to-primary/[0.03]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-32 right-0 h-[440px] w-[440px] rounded-full bg-primary/10 blur-3xl"
@@ -63,10 +63,10 @@ export default function Hero() {
         className="pointer-events-none absolute bottom-0 -left-24 h-80 w-80 rounded-full bg-primary/10 blur-3xl"
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-22">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="space-y-7 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold text-primary">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/80 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm backdrop-blur">
               <ShieldCheck className="size-4" />
               <span>BMDC Verified Doctors • Modern Digital Hospital</span>
             </div>

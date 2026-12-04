@@ -121,13 +121,20 @@
   * {
     @apply border-border outline-ring/50;
   }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 18%, transparent);
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at 8% 0%, color-mix(in oklab, var(--primary) 5%, transparent), transparent 24rem),
+      radial-gradient(circle at 92% 38%, color-mix(in oklab, var(--primary) 4%, transparent), transparent 28rem);
   }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
   }
 }

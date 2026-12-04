@@ -25,7 +25,7 @@ const TESTIMONIALS = [
 export default function TestimonialsSection() {
   return (
     <section className="border-t border-border/50 bg-muted/20">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-2xl text-center space-y-2">
           <p className="text-xs font-semibold tracking-wider text-primary uppercase">
             Patient &amp; Doctor Stories
@@ -37,7 +37,7 @@ export default function TestimonialsSection() {
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {TESTIMONIALS.map((item) => (
-            <Card key={item.name} className="bg-card">
+            <Card key={item.name} className="bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5">
               <CardContent className="flex h-full flex-col justify-between space-y-5">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">

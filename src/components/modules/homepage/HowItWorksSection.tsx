@@ -26,8 +26,12 @@ const STEPS = [
 
 export default function HowItWorksSection() {
   return (
-    <section className="border-y border-border/50 bg-muted/25">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+    <section className="relative overflow-hidden border-y border-border/50 bg-gradient-to-b from-primary/[0.035] via-muted/20 to-background">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+      />
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-2xl text-center space-y-2">
           <p className="text-xs font-semibold tracking-wider text-primary uppercase">
             Simple Patient Journey
@@ -47,10 +51,10 @@ export default function HowItWorksSection() {
             return (
               <div
                 key={item.step}
-                className="relative rounded-2xl border border-border/70 bg-card p-6 shadow-xs"
+                className="group relative overflow-hidden rounded-3xl border border-border/70 bg-card/90 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-xl hover:shadow-primary/5"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                  <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-primary-foreground">
                     <Icon className="size-6" />
                   </div>
                   <span className="font-heading text-3xl font-bold text-muted-foreground/25">
