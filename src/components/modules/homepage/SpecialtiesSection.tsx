@@ -83,16 +83,21 @@ export default function SpecialtiesSection() {
               href={`/doctors?specialization=${encodeURIComponent(specialty.name)}`}
               className="group block"
             >
-              <Card className="h-full transition-all duration-200 hover:-translate-y-0.5 hover:ring-primary/40 hover:shadow-md">
-                <CardContent className="flex items-start gap-4">
-                  <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <Icon className="size-6" />
+              <Card className="h-full transition-all duration-300 hover:-translate-y-1 hover:ring-primary/30 hover:shadow-xl hover:shadow-primary/5">
+                <CardContent className="flex h-full flex-col items-start">
+                  <div className="flex w-full items-center justify-between">
+                    <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                      <Icon className="size-6" />
+                    </div>
+                    <span className="flex size-8 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all group-hover:bg-primary/10 group-hover:text-primary">
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
                   </div>
-                  <div className="space-y-1">
-                    <h3 className="font-heading text-base font-semibold text-foreground group-hover:text-primary transition-colors">
+                  <div className="mt-5 space-y-2">
+                    <h3 className="font-heading text-base font-semibold text-foreground transition-colors group-hover:text-primary">
                       {specialty.name}
                     </h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
+                    <p className="text-sm leading-6 text-muted-foreground">
                       {specialty.description}
                     </p>
                   </div>

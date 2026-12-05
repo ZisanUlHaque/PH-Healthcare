@@ -53,7 +53,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative isolate overflow-hidden border-b border-border/50 bg-gradient-to-br from-primary/[0.07] via-background to-primary/[0.03]">
+    <section className="relative isolate overflow-hidden border-b border-border/50 bg-gradient-to-br from-primary/[0.09] via-background to-cyan-500/[0.04]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-32 right-0 h-[440px] w-[440px] rounded-full bg-primary/10 blur-3xl"
@@ -63,20 +63,22 @@ export default function Hero() {
         className="pointer-events-none absolute bottom-0 -left-24 h-80 w-80 rounded-full bg-primary/10 blur-3xl"
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="space-y-7 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/80 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm backdrop-blur">
-              <ShieldCheck className="size-4" />
-              <span>BMDC Verified Doctors • Modern Digital Hospital</span>
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="grid items-center gap-14 lg:grid-cols-12">
+          <div className="space-y-8 lg:col-span-6">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-primary/20 bg-card/90 px-4 py-2 text-xs font-semibold text-primary shadow-sm shadow-primary/5 backdrop-blur">
+              <span className="flex size-6 items-center justify-center rounded-full bg-primary/10">
+                <ShieldCheck className="size-3.5" />
+              </span>
+              <span>BMDC-verified care, made simple</span>
             </div>
 
-            <div className="space-y-4">
-              <h1 className="font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+            <div className="space-y-5">
+              <h1 className="max-w-2xl font-heading text-4xl font-bold tracking-[-0.04em] text-foreground sm:text-5xl lg:text-[4.1rem] lg:leading-[1.04]">
                 Modern Healthcare,{" "}
-                <span className="text-primary">Designed Around You</span>
+                <span className="text-primary">Designed Around You.</span>
               </h1>
-              <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="max-w-lg text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
                 Discover board-certified specialists, reserve real-time slots
                 with instant bKash checkout, and join HD video consultations
                 from the comfort of home.
@@ -85,7 +87,7 @@ export default function Hero() {
 
             <form
               onSubmit={handleSearch}
-              className="flex flex-col gap-2 rounded-2xl border border-border/80 bg-card p-2 shadow-md shadow-primary/5 sm:flex-row sm:items-center"
+              className="flex flex-col gap-2 rounded-2xl border border-border/80 bg-card p-2 shadow-lg shadow-primary/10 ring-1 ring-white/70 sm:flex-row sm:items-center"
             >
               <div className="relative flex-1">
                 <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -94,11 +96,11 @@ export default function Hero() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search doctor name, specialty, or qualification..."
-                  className="h-11 border-0 bg-transparent pl-10 shadow-none focus-visible:ring-0"
+                  className="h-12 border-0 bg-transparent pl-10 shadow-none focus-visible:ring-0"
                   aria-label="Search doctors"
                 />
               </div>
-              <Button type="submit" size="lg" className="h-11 px-6">
+              <Button type="submit" size="lg" className="h-12 rounded-xl px-6">
                 Find a Doctor
                 <ArrowRight className="size-4" />
               </Button>
@@ -112,7 +114,7 @@ export default function Hero() {
                 <Link
                   key={specialty}
                   href={`/doctors?specialization=${encodeURIComponent(specialty)}`}
-                  className="rounded-full border border-border/70 bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+                  className="rounded-full border border-border/70 bg-card/80 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
                 >
                   {specialty}
                 </Link>
@@ -129,7 +131,7 @@ export default function Hero() {
                       alt={avatar.alt}
                       width={38}
                       height={38}
-                      className="size-9.5 rounded-full object-cover ring-2 ring-background"
+                      className="size-10 rounded-full object-cover ring-2 ring-background"
                     />
                   ))}
                 </div>
@@ -149,7 +151,7 @@ export default function Hero() {
               <div className="h-8 w-px bg-border/70 hidden sm:block" />
 
               <div>
-                <p className="font-heading text-lg font-bold text-foreground leading-none">
+                <p className="font-heading text-lg font-bold leading-none text-foreground">
                   100% Verified
                 </p>
                 <p className="mt-1 text-[11px] text-muted-foreground">
@@ -160,8 +162,8 @@ export default function Hero() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative mx-auto grid max-w-xl grid-cols-12 gap-4">
-              <div className="relative col-span-8 overflow-hidden rounded-3xl border border-border/60 bg-muted shadow-2xl shadow-primary/10">
+            <div className="relative mx-auto grid max-w-xl grid-cols-12 gap-4 rounded-[2rem] border border-white/80 bg-card/45 p-3 shadow-2xl shadow-primary/10 backdrop-blur-sm sm:gap-5 sm:p-4">
+              <div className="relative col-span-8 overflow-hidden rounded-[1.6rem] border border-border/60 bg-muted shadow-xl shadow-primary/10">
                 <Image
                   src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=80"
                   alt="Senior medical specialist at PH Healthcare"
@@ -170,7 +172,7 @@ export default function Hero() {
                   priority
                   className="h-[380px] w-full object-cover object-top sm:h-[440px]"
                 />
-                <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/25 bg-background/85 p-3.5 backdrop-blur-md shadow-lg">
+                <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/30 bg-background/90 p-3.5 shadow-lg backdrop-blur-md">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
@@ -194,7 +196,7 @@ export default function Hero() {
               </div>
 
               <div className="col-span-4 flex flex-col gap-4">
-                <div className="relative flex-1 overflow-hidden rounded-3xl border border-border/60 bg-muted shadow-lg">
+                <div className="relative flex-1 overflow-hidden rounded-[1.6rem] border border-border/60 bg-muted shadow-lg">
                   <Image
                     src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80"
                     alt="Specialist doctor smiling"
@@ -204,7 +206,7 @@ export default function Hero() {
                   />
                 </div>
 
-                <div className="rounded-3xl border border-primary/20 bg-card p-4 shadow-md">
+                <div className="rounded-[1.6rem] border border-primary/20 bg-card p-4 shadow-md shadow-primary/5">
                   <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <CalendarCheck className="size-5" />
                   </div>
